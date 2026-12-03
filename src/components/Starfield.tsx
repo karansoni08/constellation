@@ -17,7 +17,7 @@ function mulberry32(seed: number) {
   };
 }
 
-const VIEW_W = 1200;
+const VIEW_W = 1600;
 const VIEW_H = 420;
 
 type Star = {
@@ -47,16 +47,16 @@ function scatter(count: number, seed: number): Star[] {
 
 /** A deliberate asterism, sitting right of the headline. Hand-placed. */
 const ASTERISM: Array<[number, number]> = [
-  [726, 258],
-  [798, 219],
-  [872, 208],
-  [941, 234],
-  [982, 165],
-  [1072, 151],
-  [1128, 214],
+  [968, 258],
+  [1064, 219],
+  [1163, 208],
+  [1255, 234],
+  [1309, 165],
+  [1429, 151],
+  [1504, 214],
 ];
 
-const FIELD = scatter(78, 20261203);
+const FIELD = scatter(104, 20261203);
 
 export default function Starfield() {
   const path = ASTERISM.map(([x, y]) => `${x},${y}`).join(" ");

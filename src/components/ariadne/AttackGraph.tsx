@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import { NODE_R, edgeKey, edgePath, positionNodes } from "@/lib/ariadne/layout";
 import type { ThreatModel } from "@/lib/ariadne/types";
 
-const W = 900;
-const H = 360;
+const W = 1200;
+const H = 380;
 
 type Props = {
   model: ThreatModel;

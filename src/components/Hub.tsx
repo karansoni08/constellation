@@ -10,6 +10,10 @@ export default function Hub() {
   const [tag, setTag] = useState<string | null>(null);
 
   const isEmpty = visibleProjects.length === 0;
+  /* Search and tag filters only earn their space once there is enough to sift
+     through. With a handful of projects every tag reads "1" and the controls are
+     just furniture. They come back on their own as the list grows. */
+  const showControls = visibleProjects.length >= 4;
 
   const tags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -36,19 +40,18 @@ export default function Hub() {
   }, [query, tag]);
 
   return (
-    <section id="projects" className="mx-auto w-full max-w-5xl px-5 pb-24 sm:px-8">
+    <section id="projects" className="mx-auto w-full max-w-[88rem] px-5 pb-24 sm:px-8 lg:px-12">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-faint">
           Projects
-          {!isEmpty && (
+          {showControls && (
             <span className="ml-2 normal-case tracking-normal text-ink-dim">
               {results.length} of {visibleProjects.length}
             </span>
           )}
         </h2>
 
-        {/* Search and filters are pointless with nothing to search. */}
-        {!isEmpty && (
+        {showControls && (
           <label className="relative sm:w-64">
             <span className="sr-only">Search projects</span>
             <input
@@ -64,7 +67,7 @@ export default function Hub() {
         )}
       </div>
 
-      {!isEmpty && tags.length > 0 && (
+      {showControls && tags.length > 0 && (
         <div className="mb-8 flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -102,7 +105,7 @@ export default function Hub() {
       {isEmpty ? (
         <EmptyState />
       ) : results.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {results.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}

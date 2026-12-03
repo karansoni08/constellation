@@ -32,7 +32,7 @@ export default function Explorer({ model }: { model: ThreatModel }) {
     <div className="space-y-5">
       <AttackGraph model={model} selected={selected} onSelect={setSelected} />
 
-      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-xl border border-line bg-raised">
           <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
             <p className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">

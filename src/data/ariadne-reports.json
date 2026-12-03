@@ -1,0 +1,171 @@
+{
+  "source_repo": "https://github.com/cure53/Publications",
+  "note": "Public penetration test reports published by Cure53. Metadata only: the PDFs are not committed. Re-download with tools/fetch_reports.sh.",
+  "reports": [
+    {
+      "file": "pentest-report_1password-mobile.pdf",
+      "title": "1Password Mobile",
+      "bytes": 675560,
+      "sha256": "93542ec51bdc2663a9e0a4b4216b61d4ecd14d3eea20d877561b56f0a97529aa",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_1password-mobile.pdf",
+      "publisher": "Cure53",
+      "chars": 63466,
+      "finding_ids_seen": 0,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_IVPN_2022.pdf",
+      "title": "IVPN (2022)",
+      "bytes": 671637,
+      "sha256": "a0ac27be072ba954912b27de1cdd9305c7d5958696c2787130d703f8e1ece0ad",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_IVPN_2022.pdf",
+      "publisher": "Cure53",
+      "chars": 70525,
+      "finding_ids_seen": 21,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_briar.pdf",
+      "title": "Briar",
+      "bytes": 498503,
+      "sha256": "65af9662a28ddb0ab565e6766225d48bc8b54427327805b4de2299c8c0847801",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_briar.pdf",
+      "publisher": "Cure53",
+      "chars": 29795,
+      "finding_ids_seen": 12,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_expressvpn-ai_2026.pdf",
+      "title": "ExpressVPN AI (2026)",
+      "bytes": 639399,
+      "sha256": "72461be99e8fc8870483f882080b8cdbe45edb0cc2e7c09756b1a646bda2f595",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_expressvpn-ai_2026.pdf",
+      "publisher": "Cure53",
+      "chars": 83440,
+      "finding_ids_seen": 19,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_fdroid.pdf",
+      "title": "F-Droid",
+      "bytes": 558286,
+      "sha256": "7cea2a50dba55b64c88649cd6049868e459ce495b5a085caaef419994b76f0dd",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_fdroid.pdf",
+      "publisher": "Cure53",
+      "chars": 40572,
+      "finding_ids_seen": 17,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_influx-wallet.pdf",
+      "title": "Influx Wallet",
+      "bytes": 774739,
+      "sha256": "13691f06e7fb1fb74be7f3208b6c37641e7755b7079a30b0476f7ecaaa0eb487",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_influx-wallet.pdf",
+      "publisher": "Cure53",
+      "chars": 88172,
+      "finding_ids_seen": 30,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_mailvelope.pdf",
+      "title": "Mailvelope",
+      "bytes": 1112951,
+      "sha256": "31b55705194ca7a2eab05e0801f038ad014ceb71cb4d977eaa1a0b9ae684c159",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_mailvelope.pdf",
+      "publisher": "Cure53",
+      "chars": 36114,
+      "finding_ids_seen": 9,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_mullvad_v1.pdf",
+      "title": "Mullvad v1",
+      "bytes": 1145645,
+      "sha256": "3b9fce30d07fb9d08fb59373b8d7356a58b4bc5710215b2265a6178380605db3",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_mullvad_v1.pdf",
+      "publisher": "Cure53",
+      "chars": 20753,
+      "finding_ids_seen": 7,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_nitrokey-hardware.pdf",
+      "title": "Nitrokey Hardware",
+      "bytes": 959900,
+      "sha256": "0cfe260cfb00a55aa7dbe6422730f999cf7155f58aafe8b32bc204c7b99742a0",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_nitrokey-hardware.pdf",
+      "publisher": "Cure53",
+      "chars": 20823,
+      "finding_ids_seen": 9,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_onion-browser.pdf",
+      "title": "Onion Browser",
+      "bytes": 1269723,
+      "sha256": "7713db86b83547615fb7974e3e5f6fed7c992d28b43dd94a01177198d50866a2",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_onion-browser.pdf",
+      "publisher": "Cure53",
+      "chars": 50018,
+      "finding_ids_seen": 17,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_openpgpjs.pdf",
+      "title": "OpenPGP.js",
+      "bytes": 494053,
+      "sha256": "5a76be537af8d28f1ec08d61f41a4ea8248b0bd77a3f146def34d6b69ad276bc",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_openpgpjs.pdf",
+      "publisher": "Cure53",
+      "chars": 81560,
+      "finding_ids_seen": 36,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_passbolt-mobile-api.pdf",
+      "title": "Passbolt Mobile API",
+      "bytes": 602099,
+      "sha256": "7d3deac9516a377aa0911c4a6bcf1b91c8ed3f7aefb092a53c3480f11f4fc2e6",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_passbolt-mobile-api.pdf",
+      "publisher": "Cure53",
+      "chars": 44686,
+      "finding_ids_seen": 15,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_pgpainless.pdf",
+      "title": "PGPainless",
+      "bytes": 597408,
+      "sha256": "e5e72687656d2fbdf2b4ad01226fc30d797868a26bef88f7b2300a76bd39366f",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_pgpainless.pdf",
+      "publisher": "Cure53",
+      "chars": 61059,
+      "finding_ids_seen": 14,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_psiphon_4.pdf",
+      "title": "Psiphon 4",
+      "bytes": 592833,
+      "sha256": "f5839c301ef8a80ad7db72c26c99dc3faff1d3303108e6ab50157270d0230ea5",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_psiphon_4.pdf",
+      "publisher": "Cure53",
+      "chars": 50135,
+      "finding_ids_seen": 10,
+      "extracted_ok": true
+    },
+    {
+      "file": "pentest-report_tunnelbear_2021.pdf",
+      "title": "TunnelBear (2021)",
+      "bytes": 911463,
+      "sha256": "b1f075a90dd336eee84dba6eca987b058922de74c37c95c7e9d36e5403b29233",
+      "source": "https://raw.githubusercontent.com/cure53/Publications/master/pentest-report_tunnelbear_2021.pdf",
+      "publisher": "Cure53",
+      "chars": 97089,
+      "finding_ids_seen": 36,
+      "extracted_ok": true
+    }
+  ]
+}

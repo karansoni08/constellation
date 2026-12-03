@@ -56,7 +56,7 @@ export default function Page() {
           <Starfield />
         </div>
 
-        <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28">
+        <div className="mx-auto w-full max-w-[88rem] px-5 pb-16 pt-20 sm:px-8 lg:px-12 sm:pb-20 sm:pt-28">
           {/* The site's name is the headline now. Large display type needs
               tighter tracking than body copy, hence the negative value. */}
           <h1 className="max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-6xl lg:text-7xl">
@@ -83,7 +83,7 @@ export default function Page() {
       </div>
 
       <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8">
+        <div className="mx-auto w-full max-w-[88rem] px-5 py-8 sm:px-8 lg:px-12">
           <p className="font-mono text-xs text-ink-faint">
             Each project is its own repository. Built with Next.js, deployed on Vercel.
           </p>
