@@ -39,7 +39,7 @@ export const projects: Project[] = [
     tags: ["Python", "LLM", "Attack Graphs", "MITRE ATT&CK", "Security"],
     status: "active",
     year: "2026 \u2014",
-    // Repo is private while the clean-room build is in progress.
+    repo: "https://github.com/karansoni08/ariadne",
     visible: true,
   },
 ];
