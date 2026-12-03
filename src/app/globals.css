@@ -35,11 +35,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The wordmark: letter-spaced small caps, the way a star chart is labelled. */
-.wordmark {
-  letter-spacing: 0.34em;
-}
-
 /* Stars breathe slightly, at different rates, so the sky isn't a dead image.
    Globally disabled under prefers-reduced-motion, below. */
 @keyframes twinkle {

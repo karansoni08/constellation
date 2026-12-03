@@ -56,15 +56,16 @@ export default function Page() {
           <Starfield />
         </div>
 
-        <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20">
-          <p className="wordmark mb-10 font-mono text-[11px] uppercase text-accent sm:text-xs">
+        <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28">
+          {/* The site's name is the headline now. Large display type needs
+              tighter tracking than body copy, hence the negative value. */}
+          <h1 className="max-w-3xl text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-6xl lg:text-7xl">
             {site.title}
-          </p>
-
-          <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-            {site.name}
           </h1>
-          <p className="mt-4 font-mono text-sm text-ink-dim">{site.tagline}</p>
+
+          <p className="mt-5 font-mono text-sm text-accent sm:text-base">
+            {site.tagline}
+          </p>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-dim">
             {site.blurb}

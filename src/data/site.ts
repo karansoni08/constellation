@@ -1,11 +1,9 @@
 export const site = {
-  /** The site's own name — the wordmark in the header. */
+  /** The site's own name — the headline. */
   title: "Constellation",
 
-  /** Sits under the wordmark. Keep it short; it sets the tone. */
+  /** Sits under the headline. Keep it short; it sets the tone. */
   tagline: "Separate stars, one sky.",
-
-  name: "Karan Soni",
 
   // One or two lines — the first real sentence a visitor reads. Rewrite freely.
   blurb:
