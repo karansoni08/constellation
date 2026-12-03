@@ -6,7 +6,7 @@ The front door to everything I've built. Each project here lives in its own
 GitHub repository and stands on its own; this site is what lets someone see
 the pattern across them.
 
-Live: https://constellation-karansoni.vercel.app
+Live: https://constellation-one-zeta.vercel.app
 
 ## Stack
 
