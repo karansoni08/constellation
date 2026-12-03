@@ -3,10 +3,10 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${site.name} — Projects`,
+  title: `${site.title} — ${site.name}`,
   description: site.blurb,
   openGraph: {
-    title: `${site.name} — Projects`,
+    title: `${site.title} — ${site.name}`,
     description: site.blurb,
     type: "website",
   },

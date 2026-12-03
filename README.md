@@ -1,9 +1,12 @@
-# projects-hub
+# Constellation
 
-One unified interface for my projects. Live on Vercel.
+> Separate stars, one sky.
 
-Each project shown here lives in its own GitHub repository. This site is just
-the front door.
+The front door to everything I've built. Each project here lives in its own
+GitHub repository and stands on its own; this site is what lets someone see
+the pattern across them.
+
+Live: https://constellation-karansoni.vercel.app
 
 ## Stack
 
@@ -20,12 +23,12 @@ npm run dev      # http://localhost:3000
 
 ## Adding a project
 
-Everything is driven by one file: [`src/data/projects.ts`](src/data/projects.ts).
-It starts **empty**, and the site shows an empty state until you add something.
+One file drives everything: [`src/data/projects.ts`](src/data/projects.ts). It
+starts empty, and the site shows an empty sky until you add something.
 
-This hub deliberately **does not** read the GitHub API. A project never shows up
-just because the repo exists on my account — it shows up because I added it
-here. To shelve one without losing the entry, set `visible: false`.
+Constellation deliberately **does not** read the GitHub API. A project never
+appears just because the repo exists on my account — it appears because I put
+it here. To shelve one without losing the entry, set `visible: false`.
 
 ```ts
 {
@@ -42,9 +45,18 @@ here. To shelve one without losing the entry, set `visible: false`.
 }
 ```
 
-Name, role, blurb and social links live in
+Wordmark, tagline, blurb and links live in
 [`src/data/site.ts`](src/data/site.ts). Blank optional fields (`email`,
 `linkedin`, `resume`) simply don't render.
+
+## The sky
+
+[`src/components/Starfield.tsx`](src/components/Starfield.tsx) draws the hero.
+Star positions come from a **seeded** PRNG, not `Math.random` — a random
+starfield would differ between server and client and break hydration. Same
+seed, same sky, every build. Change the seed to redraw it.
+
+`ASTERISM` in that file is the hand-placed figure at the right of the headline.
 
 ## Starting a new sub-project
 
@@ -53,13 +65,12 @@ Name, role, blurb and social links live in
 ```
 
 Creates `~/Projects/my-thing` as its own standalone GitHub repo. Then add it to
-`projects.ts` to surface it here.
+`projects.ts` to put it in the sky.
 
 ## Deploying
 
 ```sh
-vercel          # preview
-vercel --prod   # production
+vercel --prod
 ```
 
 Or connect the repo at vercel.com and every push to `main` deploys itself.

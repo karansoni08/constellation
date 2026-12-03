@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #08090c;
-  --color-raised: #0f1116;
-  --color-line: #1d2129;
-  --color-line-bright: #2b313d;
-  --color-ink: #e9ecf1;
-  --color-ink-dim: #9aa3b2;
-  --color-ink-faint: #5f6878;
-  --color-accent: #4fd1c5;
-  --color-accent-dim: #1f6f69;
+  /* Night sky: a deep indigo-black, never flat grey. */
+  --color-base: #05060d;
+  --color-raised: #0b0d18;
+  --color-line: #1a1e2e;
+  --color-line-bright: #2a3045;
+
+  --color-ink: #eceefb;
+  --color-ink-dim: #9aa0bd;
+  --color-ink-faint: #5d6485;
+
+  /* Starlight. */
+  --color-accent: #a8b8ff;
+  --color-accent-dim: #39427a;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -31,13 +35,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Faint grid wash behind the hero, so the page doesn't read as a flat slab. */
-.grid-wash {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+/* The wordmark: letter-spaced small caps, the way a star chart is labelled. */
+.wordmark {
+  letter-spacing: 0.34em;
+}
+
+/* Stars breathe slightly, at different rates, so the sky isn't a dead image.
+   Globally disabled under prefers-reduced-motion, below. */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.7);
+  }
+  50% {
+    opacity: calc(var(--star-opacity, 0.7) * 0.35);
+  }
+}
+
+.star {
+  animation: twinkle var(--star-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,6 +62,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

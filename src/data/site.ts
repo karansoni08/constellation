@@ -1,11 +1,15 @@
 export const site = {
+  /** The site's own name — the wordmark in the header. */
+  title: "Constellation",
+
+  /** Sits under the wordmark. Keep it short; it sets the tone. */
+  tagline: "Separate stars, one sky.",
+
   name: "Karan Soni",
 
-  // Shown small and uppercase above your name. A few words.
-  role: "Engineering",
-
-  // One or two lines — the first thing a visitor reads. Rewrite this.
-  blurb: "Engineer. I build things and keep the good ones here.",
+  // One or two lines — the first real sentence a visitor reads. Rewrite freely.
+  blurb:
+    "Every project here stands on its own. Seen together, they show what I keep coming back to.",
 
   github: "https://github.com/karansoni08",
 

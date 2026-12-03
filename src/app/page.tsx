@@ -1,4 +1,5 @@
 import Hub from "@/components/Hub";
+import Starfield from "@/components/Starfield";
 import { site } from "@/data/site";
 import { visibleProjects } from "@/data/projects";
 
@@ -40,8 +41,8 @@ function Count() {
     <>
       <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
       <p className="font-mono text-xs text-ink-faint">
-        {total} {total === 1 ? "project" : "projects"}
-        {active > 0 && ` · ${active} in progress`}
+        {total} {total === 1 ? "star" : "stars"}
+        {active > 0 && ` · ${active} burning`}
       </p>
     </>
   );
@@ -50,20 +51,26 @@ function Count() {
 export default function Page() {
   return (
     <main>
-      <header className="relative overflow-hidden border-b border-line">
-        <div className="grid-wash absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-5xl px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-accent">
-            {site.role}
+      <header className="relative isolate overflow-hidden border-b border-line">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <Starfield />
+        </div>
+
+        <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20">
+          <p className="wordmark mb-10 font-mono text-[11px] uppercase text-accent sm:text-xs">
+            {site.title}
           </p>
+
           <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
             {site.name}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim">
+          <p className="mt-4 font-mono text-sm text-ink-dim">{site.tagline}</p>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-dim">
             {site.blurb}
           </p>
 
-          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
             <Links />
             <Count />
           </div>

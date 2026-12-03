@@ -26,6 +26,22 @@ function ArrowIcon() {
   );
 }
 
+/** A four-point star. Brightens with the card on hover. */
+function StarMark() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className="mt-[7px] h-2.5 w-2.5 shrink-0 text-accent opacity-50 transition-opacity duration-200 group-hover:opacity-100"
+    >
+      <path
+        d="M6 0.5 L7.1 4.9 L11.5 6 L7.1 7.1 L6 11.5 L4.9 7.1 L0.5 6 L4.9 4.9 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 export default function ProjectCard({ project }: { project: Project }) {
   const s = statusStyle[project.status];
 
@@ -36,11 +52,14 @@ export default function ProjectCard({ project }: { project: Project }) {
                  focus-within:border-line-bright sm:p-6"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="truncate text-base font-semibold tracking-tight text-ink">
-            {project.title}
-          </h3>
-          <p className="mt-0.5 text-sm text-ink-dim">{project.tagline}</p>
+        <div className="flex min-w-0 gap-2.5">
+          <StarMark />
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-semibold tracking-tight text-ink">
+              {project.title}
+            </h3>
+            <p className="mt-0.5 text-sm text-ink-dim">{project.tagline}</p>
+          </div>
         </div>
         <span className="shrink-0 font-mono text-xs text-ink-faint">{project.year}</span>
       </div>
