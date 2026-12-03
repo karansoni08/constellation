@@ -29,7 +29,20 @@ export type Project = {
   visible: boolean;
 };
 
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    slug: "ariadne",
+    title: "Ariadne",
+    tagline: "Attack-path threat modelling from pentest reports",
+    description:
+      "Most tools grade each finding on its own. Ariadne reads a penetration test report as one connected attack scenario \u2014 inferring where one weakness hands an attacker the access needed for the next, then computing the real paths to the crown jewels. It prioritises by how many paths a finding sits on, and reports the smallest set of fixes that breaks the most paths. Every extracted field cites the exact span of source text it came from.",
+    tags: ["Python", "LLM", "Attack Graphs", "MITRE ATT&CK", "Security"],
+    status: "active",
+    year: "2026 \u2014",
+    // Repo is private while the clean-room build is in progress.
+    visible: true,
+  },
+];
 
 export const visibleProjects = projects.filter((p) => p.visible);
 
