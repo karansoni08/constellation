@@ -69,8 +69,15 @@ Creates `~/Projects/my-thing` as its own standalone GitHub repo. Then add it to
 
 ## Deploying
 
+The Vercel project is connected to this repository, so **every push to `main`
+deploys to production** on its own. Pull requests get their own preview URL.
+
+```sh
+git push            # that's the deploy
+```
+
+To deploy without a commit, or to roll something out from a dirty tree:
+
 ```sh
 vercel --prod
 ```
-
-Or connect the repo at vercel.com and every push to `main` deploys itself.
