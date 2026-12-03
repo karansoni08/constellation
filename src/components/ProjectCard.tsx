@@ -88,12 +88,14 @@ export default function ProjectCard({ project }: { project: Project }) {
             {project.demo && (
               <a
                 href={project.demo}
-                target="_blank"
-                rel="noreferrer noopener"
+                // An internal demo should not open a new tab; an external one should.
+                {...(project.demo.startsWith("/")
+                  ? {}
+                  : { target: "_blank", rel: "noreferrer noopener" })}
                 className="group/link flex items-center gap-1 text-sm text-ink transition-colors hover:text-accent
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                Demo <ArrowIcon />
+                {project.demo.startsWith("/") ? "Open" : "Demo"} <ArrowIcon />
               </a>
             )}
             {project.repo ? (

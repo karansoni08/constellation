@@ -39,7 +39,9 @@ export const projects: Project[] = [
     tags: ["Python", "LLM", "Attack Graphs", "MITRE ATT&CK", "Security"],
     status: "active",
     year: "2026 \u2014",
-    repo: "https://github.com/karansoni08/ariadne",
+    // Repo is private, so no code link; the card shows "private" instead of a
+    // link that would 404 for everyone but Karan.
+    demo: "/ariadne",
     visible: true,
   },
 ];
