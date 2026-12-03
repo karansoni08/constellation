@@ -3,10 +3,13 @@
 import { useMemo, useState } from "react";
 import { visibleProjects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
+import EmptyState from "./EmptyState";
 
 export default function Hub() {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
+
+  const isEmpty = visibleProjects.length === 0;
 
   const tags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -37,59 +40,68 @@ export default function Hub() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-faint">
           Projects
-          <span className="ml-2 normal-case tracking-normal text-ink-dim">
-            {results.length} of {visibleProjects.length}
-          </span>
+          {!isEmpty && (
+            <span className="ml-2 normal-case tracking-normal text-ink-dim">
+              {results.length} of {visibleProjects.length}
+            </span>
+          )}
         </h2>
 
-        <label className="relative sm:w-64">
-          <span className="sr-only">Search projects</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects…"
-            className="w-full rounded-lg border border-line bg-raised py-2 pl-3 pr-3 text-sm text-ink
-                       placeholder:text-ink-faint transition-colors
-                       focus:border-accent-dim focus:outline-none"
-          />
-        </label>
+        {/* Search and filters are pointless with nothing to search. */}
+        {!isEmpty && (
+          <label className="relative sm:w-64">
+            <span className="sr-only">Search projects</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search projects…"
+              className="w-full rounded-lg border border-line bg-raised py-2 pl-3 pr-3 text-sm text-ink
+                         placeholder:text-ink-faint transition-colors
+                         focus:border-accent-dim focus:outline-none"
+            />
+          </label>
+        )}
       </div>
 
-      <div className="mb-8 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setTag(null)}
-          aria-pressed={tag === null}
-          className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors
-            ${
-              tag === null
-                ? "border-accent-dim bg-accent-dim/20 text-accent"
-                : "border-line bg-raised text-ink-dim hover:border-line-bright hover:text-ink"
-            }`}
-        >
-          all
-        </button>
-        {tags.map(({ name, count }) => (
+      {!isEmpty && tags.length > 0 && (
+        <div className="mb-8 flex flex-wrap items-center gap-2">
           <button
-            key={name}
             type="button"
-            onClick={() => setTag(tag === name ? null : name)}
-            aria-pressed={tag === name}
+            onClick={() => setTag(null)}
+            aria-pressed={tag === null}
             className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors
               ${
-                tag === name
+                tag === null
                   ? "border-accent-dim bg-accent-dim/20 text-accent"
                   : "border-line bg-raised text-ink-dim hover:border-line-bright hover:text-ink"
               }`}
           >
-            {name}
-            <span className="ml-1.5 text-ink-faint">{count}</span>
+            all
           </button>
-        ))}
-      </div>
+          {tags.map(({ name, count }) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => setTag(tag === name ? null : name)}
+              aria-pressed={tag === name}
+              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors
+                ${
+                  tag === name
+                    ? "border-accent-dim bg-accent-dim/20 text-accent"
+                    : "border-line bg-raised text-ink-dim hover:border-line-bright hover:text-ink"
+                }`}
+            >
+              {name}
+              <span className="ml-1.5 text-ink-faint">{count}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
-      {results.length > 0 ? (
+      {isEmpty ? (
+        <EmptyState />
+      ) : results.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {results.map((p) => (
             <ProjectCard key={p.slug} project={p} />
@@ -97,8 +109,7 @@ export default function Hub() {
         </div>
       ) : (
         <p className="rounded-xl border border-dashed border-line bg-raised px-5 py-12 text-center text-sm text-ink-dim">
-          Nothing matches{" "}
-          <span className="font-mono text-ink">{query || tag}</span>.
+          Nothing matches <span className="font-mono text-ink">{query || tag}</span>.
         </p>
       )}
     </section>

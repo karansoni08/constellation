@@ -18,20 +18,21 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-## Adding or hiding a project
+## Adding a project
 
 Everything is driven by one file: [`src/data/projects.ts`](src/data/projects.ts).
+It starts **empty**, and the site shows an empty state until you add something.
 
-This hub deliberately **does not** read the GitHub API. Nothing shows up
-because it exists on my account — it shows up because I added it here. To hide
-something without deleting it, set `visible: false`.
+This hub deliberately **does not** read the GitHub API. A project never shows up
+just because the repo exists on my account — it shows up because I added it
+here. To shelve one without losing the entry, set `visible: false`.
 
 ```ts
 {
   slug: "my-thing",
   title: "My Thing",
   tagline: "One line that makes someone curious",
-  description: "Two or three sentences on what it does and why.",
+  description: "What it does, and why it exists.",
   tags: ["Python", "Security"],
   status: "active",        // live | active | paused | archived
   year: "2026",
@@ -41,8 +42,18 @@ something without deleting it, set `visible: false`.
 }
 ```
 
-Personal details and links live in [`src/data/site.ts`](src/data/site.ts).
-Blank optional fields (`email`, `linkedin`, `resume`) simply don't render.
+Name, role, blurb and social links live in
+[`src/data/site.ts`](src/data/site.ts). Blank optional fields (`email`,
+`linkedin`, `resume`) simply don't render.
+
+## Starting a new sub-project
+
+```sh
+~/Projects/_scripts/new-project.sh my-thing
+```
+
+Creates `~/Projects/my-thing` as its own standalone GitHub repo. Then add it to
+`projects.ts` to surface it here.
 
 ## Deploying
 
@@ -51,4 +62,4 @@ vercel          # preview
 vercel --prod   # production
 ```
 
-Or connect the GitHub repo at vercel.com and every push to `main` deploys itself.
+Or connect the repo at vercel.com and every push to `main` deploys itself.

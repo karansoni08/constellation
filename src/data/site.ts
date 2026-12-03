@@ -1,14 +1,16 @@
 export const site = {
   name: "Karan Soni",
-  role: "Security & AI Engineering",
-  // One or two lines. This is the first thing a visitor reads.
-  blurb:
-    "I build tools at the intersection of cybersecurity and applied AI — threat intelligence pipelines, privacy analysis, and the occasional cryptography deep-dive.",
+
+  // Shown small and uppercase above your name. A few words.
+  role: "Engineering",
+
+  // One or two lines — the first thing a visitor reads. Rewrite this.
+  blurb: "Engineer. I build things and keep the good ones here.",
 
   github: "https://github.com/karansoni08",
 
   // Optional. Leave any of these as "" and the link simply won't render.
-  email: "",          // e.g. "you@example.com" — left blank on purpose; fill in if you want it public
+  email: "",      // e.g. "you@example.com" — blank on purpose; fill in to make it public
   linkedin: "",
-  resume: "",         // e.g. "/karan-resume.pdf" after copying the PDF into public/
+  resume: "",     // e.g. "/resume.pdf" once the file is in public/
 } as const;

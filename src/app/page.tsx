@@ -28,11 +28,26 @@ function Links() {
   );
 }
 
-export default function Page() {
+function Count() {
+  const total = visibleProjects.length;
+  if (total === 0) return null;
+
   const active = visibleProjects.filter(
     (p) => p.status === "active" || p.status === "live",
   ).length;
 
+  return (
+    <>
+      <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
+      <p className="font-mono text-xs text-ink-faint">
+        {total} {total === 1 ? "project" : "projects"}
+        {active > 0 && ` · ${active} in progress`}
+      </p>
+    </>
+  );
+}
+
+export default function Page() {
   return (
     <main>
       <header className="relative overflow-hidden border-b border-line">
@@ -50,10 +65,7 @@ export default function Page() {
 
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
             <Links />
-            <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
-            <p className="font-mono text-xs text-ink-faint">
-              {visibleProjects.length} projects · {active} in progress
-            </p>
+            <Count />
           </div>
         </div>
       </header>
