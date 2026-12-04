@@ -1,0 +1,1950 @@
+{
+  "pentest-report_1password-mobile.pdf": {
+    "crown_jewels": [
+      "1PW-19-004",
+      "1PW-19-005",
+      "1PW-19-006",
+      "1PW-19-010",
+      "1PW-19-012",
+      "1PW-19-014"
+    ],
+    "edges": [
+      {
+        "dst": "1PW-19-006",
+        "evidence": null,
+        "justification": "",
+        "src": "1PW-19-012",
+        "via": [
+          "host.file_read"
+        ]
+      },
+      {
+        "dst": "1PW-19-014",
+        "evidence": null,
+        "justification": "",
+        "src": "1PW-19-012",
+        "via": [
+          "host.file_read"
+        ]
+      }
+    ],
+    "entry_points": [
+      "1PW-19-001",
+      "1PW-19-004",
+      "1PW-19-005",
+      "1PW-19-007",
+      "1PW-19-009",
+      "1PW-19-010",
+      "1PW-19-012"
+    ],
+    "findings": [
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.4,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password iOS app (OPI) local files",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-311",
+          "description": "The iOS app does not use Data Protection features, so app files can be read while the device is locked.",
+          "evidence": {
+            "description": {
+              "end": 36808,
+              "quote": "The discovery was made that the iOS app does not currently implement the available",
+              "start": 36726,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 37325,
+              "quote": "gain access to local app data files, without requiring a device unlock.",
+              "start": 37254,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-012",
+          "mitigations": [
+            "Enable Data Protection with NSFileProtectionComplete for application data files."
+          ],
+          "postconditions": [
+            "host.file_read",
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "OPI: PII access via absent data protection"
+        },
+        "paths_through": 3,
+        "priority": 0.496
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.9,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password Android app (OPA) local storage",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-922",
+          "description": "The Android app stores PII and tokens in unencrypted local files instead of the Android KeyStore.",
+          "evidence": {
+            "description": {
+              "end": 42161,
+              "quote": "The discovery was made that the Android app fails to correctly leverage the Android",
+              "start": 42078,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 42954,
+              "quote": "Sensitive data such as user authentication tokens and user PII was found to be stored",
+              "start": 42869,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-014",
+          "mitigations": [
+            "Store secrets in the Android KeyStore or Encrypted Preferences."
+          ],
+          "postconditions": [
+            "creds.user",
+            "data.read"
+          ],
+          "preconditions": [
+            "host.file_read"
+          ],
+          "stride": "Information Disclosure",
+          "title": "OPA: Token & PII access via inadequate KeyStore usage"
+        },
+        "paths_through": 1,
+        "priority": 0.4093
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password Android and iOS apps",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "N",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-20",
+          "description": "Sign-in only checks that the URL uses HTTPS, so sign-in requests can be sent to servers outside 1Password's control.",
+          "evidence": {
+            "description": {
+              "end": 14441,
+              "quote": "As a result, sign-in requests are",
+              "start": 14408,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 16377,
+              "quote": "The following requests were received on external servers:",
+              "start": 16320,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-005",
+          "mitigations": [
+            "Only accept sign-in URLs belonging to trusted 1Password domains such as *.1password.com."
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "OPA/OPI: Leakage via absent sign-in URL validation"
+        },
+        "paths_through": 1,
+        "priority": 0.3373
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password iOS app (OPI) Keychain",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-312",
+          "description": "User PII and account key are stored in clear-text in the iOS Keychain with WhenUnlocked access, so they can leak via backups.",
+          "evidence": {
+            "description": {
+              "end": 19228,
+              "quote": "Testing confirmed that both user PII and account key are saved in clear-text on the iOS",
+              "start": 19141,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 19362,
+              "quote": "leak user credentials via iCloud or iTunes backups.",
+              "start": 19311,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-006",
+          "mitigations": [
+            "Use a more restrictive Keychain accessibility level such as AccessibleWhenPasscodeSetThisDeviceOnly."
+          ],
+          "postconditions": [
+            "creds.user",
+            "data.read"
+          ],
+          "preconditions": [
+            "host.file_read"
+          ],
+          "stride": "Information Disclosure",
+          "title": "OPI: Potential iOS Keychain data access via backups"
+        },
+        "paths_through": 1,
+        "priority": 0.3373
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.4,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password iOS app (OPI)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-200",
+          "description": "The iOS app does not render a security screen when backgrounded, exposing sensitive data.",
+          "evidence": {
+            "description": {
+              "end": 11727,
+              "quote": "fails to render a security screen when backgrounded.",
+              "start": 11675,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 12303,
+              "quote": "the device could leverage these weaknesses to gain access to sensitive user data such",
+              "start": 12218,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-004",
+          "mitigations": [
+            "Render a security-screen overlay when the app is backgrounded."
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "OPI: Potential leakage via absent security screen"
+        },
+        "paths_through": 1,
+        "priority": 0.2293
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.4,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password Android and iOS apps",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-200",
+          "description": "The apps reveal information in notifications on the lock screen.",
+          "evidence": {
+            "description": {
+              "end": 31106,
+              "quote": "The discovery was made that the Android and iOS apps reveal information on the",
+              "start": 31028,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 31154,
+              "quote": "notification screen while the device is locked.",
+              "start": 31107,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-010",
+          "mitigations": [
+            "Obfuscate vault-related notifications while the phone is locked."
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "OPA/OPI: Leakage via Android and iOS lock screens"
+        },
+        "paths_through": 1,
+        "priority": 0.2293
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password Android app (OPA)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-20",
+          "description": "Exported LoginActivity and deep links lack input validation, letting a malicious app crash the app.",
+          "evidence": {
+            "description": {
+              "end": 22345,
+              "quote": "exported LoginActivity lacks sufficient input validation.",
+              "start": 22288,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-007",
+          "mitigations": [
+            "Validate content received via intents and improve error handling."
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Denial of Service",
+          "title": "OPA: Multiple DoS via exported deep links"
+        },
+        "paths_through": 0,
+        "priority": 0.204
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password Android app (OPA)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-926",
+          "description": "The Android app processes intents from third-party apps while in use, allowing a malicious app to open arbitrary screens and dialogs.",
+          "evidence": {
+            "description": {
+              "end": 28146,
+              "quote": "Testing confirmed that the Android app processes intents from third-party applications",
+              "start": 28060,
+              "verified": true
+            }
+          },
+          "id": "1PW-19-009",
+          "mitigations": [
+            "Ignore application intents targeting activities and dialogs while the app is in the foreground."
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Denial of Service",
+          "title": "OPA: Potential user disruption via exported activities"
+        },
+        "paths_through": 0,
+        "priority": 0.204
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 4.8,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "1Password iOS app (OPI)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "P",
+            "va": "N",
+            "vc": "L",
+            "vi": "L"
+          },
+          "cwe_id": "CWE-939",
+          "description": "The iOS app uses custom URL schemes that a malicious app can register and hijack.",
+          "evidence": {
+            "description": {
+              "end": 9374,
+              "quote": "a malicious app could leverage this weakness to register the same custom URL handler.",
+              "start": 9289,
+              "verified": true
+            },
+            "postconditions": {
+              "end": null,
+              "quote": "credential theft via crafted login pages that forward credentials to arbitrary adversary-controlled websites",
+              "start": null,
+              "verified": false
+            }
+          },
+          "id": "1PW-19-001",
+          "mitigations": [
+            "Discontinue custom URL schemes and use iOS Universal Links exclusively."
+          ],
+          "postconditions": [
+            "creds.user"
+          ],
+          "preconditions": [],
+          "stride": "Spoofing",
+          "title": "OPI: Potential leakage & phishing via URL scheme hijacking"
+        },
+        "paths_through": 0,
+        "priority": 0.192
+      }
+    ],
+    "generated_at": "2026-12-04T04:52:34+00:00",
+    "grounding_rate": 0.9375,
+    "minimum_fix_set": [
+      "1PW-19-012",
+      "1PW-19-010",
+      "1PW-19-005",
+      "1PW-19-004"
+    ],
+    "paths": [
+      {
+        "nodes": [
+          "1PW-19-004"
+        ],
+        "peak_score": 2.4
+      },
+      {
+        "nodes": [
+          "1PW-19-005"
+        ],
+        "peak_score": 5.1
+      },
+      {
+        "nodes": [
+          "1PW-19-010"
+        ],
+        "peak_score": 2.4
+      },
+      {
+        "nodes": [
+          "1PW-19-012",
+          "1PW-19-006"
+        ],
+        "peak_score": 5.1
+      },
+      {
+        "nodes": [
+          "1PW-19-012"
+        ],
+        "peak_score": 2.4
+      },
+      {
+        "nodes": [
+          "1PW-19-012",
+          "1PW-19-014"
+        ],
+        "peak_score": 6.9
+      }
+    ],
+    "paths_broken": 1.0,
+    "source_chars": 63466,
+    "source_name": "pentest-report_1password-mobile.pdf",
+    "warnings": [
+      "1PW-19-001.postconditions: quoted text does not appear in the source \u2014 shown as unverified"
+    ]
+  },
+  "pentest-report_IVPN_2022.pdf": {
+    "crown_jewels": [
+      "IVP-04-001",
+      "IVP-04-002",
+      "IVP-04-004",
+      "IVP-04-014",
+      "IVP-04-012",
+      "IVP-04-017"
+    ],
+    "edges": [
+      {
+        "dst": "IVP-04-014",
+        "evidence": null,
+        "justification": "",
+        "src": "IVP-04-017",
+        "via": [
+          "session.user"
+        ]
+      },
+      {
+        "dst": "IVP-04-019",
+        "evidence": null,
+        "justification": "",
+        "src": "IVP-04-017",
+        "via": [
+          "session.user"
+        ]
+      }
+    ],
+    "entry_points": [
+      "IVP-04-001",
+      "IVP-04-002",
+      "IVP-04-003",
+      "IVP-04-004",
+      "IVP-04-006",
+      "IVP-04-015",
+      "IVP-04-009",
+      "IVP-04-012",
+      "IVP-04-017"
+    ],
+    "findings": [
+      {
+        "betweenness": 0.0,
+        "cvss_score": 7.0,
+        "cvss_severity": "High",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN Android app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "P",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "N",
+            "vc": "H",
+            "vi": "H"
+          },
+          "cwe_id": "CWE-347",
+          "description": "The production Android build is signed with the insecure v1 APK signature, which exposes it to the Janus vulnerability on Android 7 and older.",
+          "evidence": {
+            "description": {
+              "end": 57135,
+              "quote": "the Android build currently in production is signed with an",
+              "start": 57076,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 58145,
+              "quote": "taking over the existing application and all associated data",
+              "start": 58085,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-017",
+          "mitigations": [
+            "Raise the minimum SDK to at least 24",
+            "Sign production builds with v2 or higher signatures only"
+          ],
+          "postconditions": [
+            "session.user",
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Spoofing",
+          "title": "Support of insecure v1 signature on Android"
+        },
+        "paths_through": 2,
+        "priority": 0.68
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 9.1,
+        "cvss_severity": "Critical",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN daemon",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "P",
+            "av": "N",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "H"
+          },
+          "cwe_id": "CWE-327",
+          "description": "The IVPN daemon does not set a minimum TLS client version and so accepts deprecated SSL/TLS versions.",
+          "evidence": {
+            "description": {
+              "end": 50506,
+              "quote": "the IVPN daemon fails to set the minimum TLS client version",
+              "start": 50447,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 50984,
+              "quote": "to perform MitM attacks against IVPN clients",
+              "start": 50940,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-012",
+          "mitigations": [
+            "Set MinVersion to tls.VersionTLS12 wherever tls.Config is instantiated"
+          ],
+          "postconditions": [
+            "data.read",
+            "data.write"
+          ],
+          "preconditions": [
+            "network.external"
+          ],
+          "stride": "Information Disclosure",
+          "title": "Potential MitM via insecure TLS version support"
+        },
+        "paths_through": 1,
+        "priority": 0.564
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.9,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN daemon",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "L",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "H",
+            "vc": "L",
+            "vi": "L"
+          },
+          "cwe_id": "CWE-732",
+          "description": "The IVPN daemon does not restrict local users and applications, so any local process can read port.txt and control the daemon, for example to disconnect the VPN or take over DNS.",
+          "evidence": {
+            "description": {
+              "end": 27361,
+              "quote": "the IVPN daemon fails to sufficiently restrict access to local users",
+              "start": 27293,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 29107,
+              "quote": "initiate takeover of all DNS traffic",
+              "start": 29071,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-014",
+          "mitigations": [
+            "Prompt for a shared secret such as the VPN user ID for sensitive actions",
+            "Make port.txt not world-readable"
+          ],
+          "postconditions": [
+            "data.write"
+          ],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Tampering",
+          "title": "VPN manipulation via trust weaknesses"
+        },
+        "paths_through": 1,
+        "priority": 0.476
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN iOS app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "N",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-939",
+          "description": "The iOS app performs URL handler actions such as ivpn://disconnect without asking the user to confirm, so an attacker-controlled website can disconnect the VPN.",
+          "evidence": {
+            "description": {
+              "end": 11005,
+              "quote": "the IVPN iOS app fails to prompt application users for",
+              "start": 10951,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 11247,
+              "quote": "uncover the real IP of IVPN users",
+              "start": 11214,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-001",
+          "mitigations": [
+            "Prompt for explicit user permission before any deep link action",
+            "Reduce the number of deep links and universal links",
+            "Remove the ivpn://disconnect URL option"
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [
+            "network.external"
+          ],
+          "stride": "Denial of Service",
+          "title": "Arbitrary user disconnection via URL handler"
+        },
+        "paths_through": 1,
+        "priority": 0.404
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN iOS app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-200",
+          "description": "The iOS app does not show a security screen when backgrounded, so data such as the VPN user ID stays visible in the app switcher.",
+          "evidence": {
+            "description": {
+              "end": 12527,
+              "quote": "fails to render a security screen when backgrounded",
+              "start": 12476,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 12942,
+              "quote": "user ID permits account takeover",
+              "start": 12910,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-002",
+          "mitigations": [
+            "Render a security screen overlay in applicationWillResignActive or applicationDidEnterBackground"
+          ],
+          "postconditions": [
+            "data.read",
+            "creds.user"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "Potential takeover via absent security screen"
+        },
+        "paths_through": 1,
+        "priority": 0.404
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 4.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN iOS app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-312",
+          "description": "User credentials are stored in the iOS keychain with the weak AfterFirstUnlock access level, so they can leak while the device is locked or via backups.",
+          "evidence": {
+            "description": {
+              "end": 18052,
+              "quote": "user credentials are currently saved without encryption on the",
+              "start": 17990,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 18390,
+              "quote": "may leak user credentials via iCloud or iTunes backups",
+              "start": 18336,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-004",
+          "mitigations": [
+            "Use AccessibleWhenPasscodeSetThisDeviceOnly or AccessibleWhenUnlockedThisDeviceOnly",
+            "Use AccessibleAfterFirstUnlockThisDeviceOnly where background access is required"
+          ],
+          "postconditions": [
+            "creds.user",
+            "data.read"
+          ],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "Keychain data access on locked devices and backups"
+        },
+        "paths_through": 1,
+        "priority": 0.364
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 7.7,
+        "cvss_severity": "High",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN daemon build scripts",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "P",
+            "av": "N",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "P",
+            "va": "H",
+            "vc": "H",
+            "vi": "H"
+          },
+          "cwe_id": "CWE-494",
+          "description": "The LZO library source is downloaded over clear-text HTTP in the macOS build script, which allows tampering in transit.",
+          "evidence": {
+            "description": {
+              "end": 42760,
+              "quote": "is retrieved over clear-text HTTP",
+              "start": 42727,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 43050,
+              "quote": "to gain RCE in a developer or IVPN-user machine",
+              "start": 43003,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-009",
+          "mitigations": [
+            "Use https:// URLs",
+            "Verify the integrity of downloaded packages"
+          ],
+          "postconditions": [
+            "host.rce"
+          ],
+          "preconditions": [
+            "network.external"
+          ],
+          "stride": "Tampering",
+          "title": "Third-party library fetched over clear-text HTTP"
+        },
+        "paths_through": 0,
+        "priority": 0.308
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.9,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN API and clients",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "N",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-306",
+          "description": "IVPN clients fetch an unauthenticated server list, so an attacker can obtain every server IP and block traffic to them.",
+          "evidence": {
+            "description": {
+              "end": 30474,
+              "quote": "IVPN clients fetch a server list that can be retrieved without",
+              "start": 30412,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 30567,
+              "quote": "block traffic to all VPN servers and the",
+              "start": 30527,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-015",
+          "mitigations": [
+            "Avoid revealing the full server list in a single HTTP response",
+            "Throttle server discovery",
+            "Reveal the list to authenticated users only"
+          ],
+          "postconditions": [],
+          "preconditions": [
+            "network.external"
+          ],
+          "stride": "Denial of Service",
+          "title": "Trivial DoS via predictable server list"
+        },
+        "paths_through": 0,
+        "priority": 0.276
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.8,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN daemon (Linux)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "L",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-59",
+          "description": "The GetInstalledApps RPC follows symlinks when reading theme icons, so a low-privileged user can make the privileged daemon return the contents of arbitrary files such as /etc/shadow.",
+          "evidence": {
+            "description": {
+              "end": 32801,
+              "quote": "is vulnerable to symlink attacks",
+              "start": 32769,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 33104,
+              "quote": "display the contents of any file as base64 encoded images",
+              "start": 33047,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-019",
+          "mitigations": [
+            "Do not follow symlinks to files outside the theme directory or that are not world-readable",
+            "Whitelist theme locations and do not let users define them"
+          ],
+          "postconditions": [
+            "host.file_read"
+          ],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Information Disclosure",
+          "title": "Privileged file-disclosure via theme icons"
+        },
+        "paths_through": 0,
+        "priority": 0.272
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 1.8,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN iOS app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "P",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "N",
+            "vc": "L",
+            "vi": "L"
+          },
+          "cwe_id": "CWE-939",
+          "description": "The iOS app uses a custom URL scheme (ivpn://), which a malicious app can register to intercept URLs and present phishing pages.",
+          "evidence": {
+            "description": {
+              "end": 15749,
+              "quote": "the iOS app currently implements a custom URL handler",
+              "start": 15696,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 16202,
+              "quote": "steal information intended for the legitimate",
+              "start": 16157,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-003",
+          "mitigations": [
+            "Stop using custom URL schemes and use iOS Universal Links exclusively"
+          ],
+          "postconditions": [
+            "creds.user"
+          ],
+          "preconditions": [],
+          "stride": "Spoofing",
+          "title": "Potential phishing via URL scheme hijacking"
+        },
+        "paths_through": 0,
+        "priority": 0.072
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 1.8,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:A/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "IVPN Android app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "P",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "L",
+            "vc": "L",
+            "vi": "L"
+          },
+          "cwe_id": "CWE-1021",
+          "description": "The Android app is vulnerable to task hijacking attacks because the launcher activity's launchMode is unset and defaults to standard, leaving it exposed to StrandHogg 2.0.",
+          "evidence": {
+            "description": {
+              "end": 22260,
+              "quote": "the Android app is currently vulnerable to a number of task",
+              "start": 22201,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 23157,
+              "quote": "phishing, DoS or user-credential capture",
+              "start": 23117,
+              "verified": true
+            }
+          },
+          "id": "IVP-04-006",
+          "mitigations": [
+            "Set the task affinity of exported activities to an empty string",
+            "Set launchMode to singleInstance",
+            "Avoid FLAG_ACTIVITY_NEW_TASK in launch intents"
+          ],
+          "postconditions": [
+            "creds.user"
+          ],
+          "preconditions": [],
+          "stride": "Spoofing",
+          "title": "Potential phishing via StrandHogg 2.0 on Android"
+        },
+        "paths_through": 0,
+        "priority": 0.072
+      }
+    ],
+    "generated_at": "2026-12-04T04:53:23+00:00",
+    "grounding_rate": 1.0,
+    "minimum_fix_set": [
+      "IVP-04-017",
+      "IVP-04-012",
+      "IVP-04-004",
+      "IVP-04-002",
+      "IVP-04-001"
+    ],
+    "paths": [
+      {
+        "nodes": [
+          "IVP-04-001"
+        ],
+        "peak_score": 5.1
+      },
+      {
+        "nodes": [
+          "IVP-04-002"
+        ],
+        "peak_score": 5.1
+      },
+      {
+        "nodes": [
+          "IVP-04-004"
+        ],
+        "peak_score": 4.1
+      },
+      {
+        "nodes": [
+          "IVP-04-012"
+        ],
+        "peak_score": 9.1
+      },
+      {
+        "nodes": [
+          "IVP-04-017",
+          "IVP-04-014"
+        ],
+        "peak_score": 7.0
+      },
+      {
+        "nodes": [
+          "IVP-04-017"
+        ],
+        "peak_score": 7.0
+      }
+    ],
+    "paths_broken": 1.0,
+    "source_chars": 70525,
+    "source_name": "pentest-report_IVPN_2022.pdf",
+    "warnings": []
+  },
+  "pentest-report_briar.pdf": {
+    "crown_jewels": [
+      "BRP-01-001",
+      "BRP-01-004",
+      "BRP-01-006",
+      "BRP-01-002"
+    ],
+    "edges": [],
+    "entry_points": [
+      "BRP-01-003",
+      "BRP-01-010",
+      "BRP-01-011",
+      "BRP-01-012"
+    ],
+    "findings": [
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.9,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app (RSS import)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "A",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "P",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-200",
+          "description": "The DNS lookup for the domain in an RSS import is sent on the local network instead of through Tor. A network attacker can learn the victim's real IP address and can replace the DNS response.",
+          "evidence": {
+            "description": {
+              "end": 11954,
+              "quote": "gets leaked on the local network",
+              "start": 11922,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 12099,
+              "quote": "An attacker who can sniff the victim's traffic can not only obtain the victim's",
+              "start": 12020,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-006",
+          "mitigations": [
+            "Use SOCKS 4a to connect to the Tor socket so DNS lookups go through Tor",
+            "Alternatively, accept the risk and inform users"
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [
+            "network.internal"
+          ],
+          "stride": "Information Disclosure",
+          "title": "Mobile: DNS leak via RSS Import"
+        },
+        "paths_through": 0,
+        "priority": 0.276
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.8,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "L",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "H",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-200",
+          "description": "The Briar Android app does not use the Android protections against screenshot capture. Apps with screen recording or root privileges can capture everything the app displays.",
+          "evidence": {
+            "description": {
+              "end": 5666,
+              "quote": "This allows applications with either screen recording or root privileges to directly capture all",
+              "start": 5570,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 5666,
+              "quote": "This allows applications with either screen recording or root privileges to directly capture all",
+              "start": 5570,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-001",
+          "mitigations": [
+            "Set the Android FLAG_SECURE flag on all views"
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Information Disclosure",
+          "title": "Mobile: Lack of screenshot protections"
+        },
+        "paths_through": 0,
+        "priority": 0.272
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 6.8,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "H",
+            "vc": "N",
+            "vi": "H"
+          },
+          "cwe_id": "CWE-1021",
+          "description": "The Briar Android app does not mitigate tapjacking. A malicious app can overlay the UI, set itself as the Panic app, and trigger deletion of the app's data.",
+          "evidence": {
+            "description": {
+              "end": 6890,
+              "quote": "fails to mitigate tapjacking attacks",
+              "start": 6854,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 7348,
+              "quote": "effectively delete everything from the Briar",
+              "start": 7304,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-004",
+          "mitigations": [
+            "Set filterTouchesWhenObscured in a base view that all views inherit"
+          ],
+          "postconditions": [
+            "data.write"
+          ],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Tampering",
+          "title": "Mobile: Panic app prompt bypass via Tapjacking"
+        },
+        "paths_through": 0,
+        "priority": 0.272
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app (PanicResponderActivity)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-926",
+          "description": "PanicResponderActivity runs its sign-out handling regardless of which app sent the intent. A malicious app can repeatedly sign the user out.",
+          "evidence": {
+            "description": {
+              "end": 9340,
+              "quote": "the sign out fragment of the processing code is executed",
+              "start": 9284,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-005",
+          "mitigations": [
+            "Stop all processing when the intent arrives from an untrusted application"
+          ],
+          "postconditions": [],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Denial of Service",
+          "title": "Mobile: Arbitrary sign out via PanicResponderActivity"
+        },
+        "paths_through": 0,
+        "priority": 0.204
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 5.1,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app (exported activities)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-926",
+          "description": "The Briar app exposes several activities that process intents from any app. A malicious app can keep sending intents to disrupt normal use.",
+          "evidence": {
+            "description": {
+              "end": 13980,
+              "quote": "exposes and processes intents sent to multiple",
+              "start": 13934,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-008",
+          "mitigations": [
+            "Reduce the number of exported activities",
+            "Protect the remaining ones with a permission or verify the sender"
+          ],
+          "postconditions": [],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Denial of Service",
+          "title": "Mobile: User disruption via exposed activities"
+        },
+        "paths_through": 0,
+        "priority": 0.204
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 4.8,
+        "cvss_severity": "Medium",
+        "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:A/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar blog posts (WriteBlogPostActivity.java)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "N",
+            "pr": "L",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "A",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-20",
+          "description": "Links in manually created blog posts can use any protocol, including intent://. A victim who clicks a malicious link crashes the app.",
+          "evidence": {
+            "description": {
+              "end": 20807,
+              "quote": "links in manually created blog posts can specify any protocol",
+              "start": 20746,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-007",
+          "mitigations": [
+            "Allow only HTTP, HTTPS and FTP in blog post links"
+          ],
+          "postconditions": [],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Denial of Service",
+          "title": "Mobile: App Crash via unsupported Intent"
+        },
+        "paths_through": 0,
+        "priority": 0.192
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.4,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android APK",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "L",
+            "at": "N",
+            "av": "P",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-489",
+          "description": "The APK supplied for testing has the debuggable flag enabled, which should not be the case in production builds.",
+          "evidence": {
+            "description": {
+              "end": 20179,
+              "quote": "has the debuggable flag17 enabled",
+              "start": 20146,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-003",
+          "mitigations": [
+            "Make the deployment process set the debuggable flag to false"
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "Mobile: Possible Information Leakage via Debuggable Flag"
+        },
+        "paths_through": 0,
+        "priority": 0.096
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.1,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "AndroidNotificationManagerImpl.java",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "N",
+            "vi": "L"
+          },
+          "cwe_id": "CWE-927",
+          "description": "The app builds PendingIntent instances from implicit intents. A malicious app can redirect or modify the intent while keeping the Briar app's permissions.",
+          "evidence": {
+            "description": {
+              "end": 15661,
+              "quote": "uses a local intent to create an instance of",
+              "start": 15617,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-009",
+          "mitigations": [
+            "Pass the target intent class explicitly when creating the PendingIntent"
+          ],
+          "postconditions": [],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Tampering",
+          "title": "Mobile: Possible Intent hijacking via PendingIntent"
+        },
+        "paths_through": 0,
+        "priority": 0.084
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.1,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "StreamEncrypterImpl.java",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "L",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-20",
+          "description": "writeFrame can cause a Denial of Service when it is passed a negative paddingLength, because no bounds check is applied to that value.",
+          "evidence": {
+            "description": {
+              "end": 23205,
+              "quote": "provided that it passes a negative paddingLength value",
+              "start": 23151,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-010",
+          "mitigations": [
+            "Check the value and throw IllegalArgumentException when it is invalid"
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Denial of Service",
+          "title": "Crypto: DoS in StreamEncrypterImpl.java via paddingLength"
+        },
+        "paths_through": 0,
+        "priority": 0.084
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.1,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "PasswordStrengthEstimatorImpl.java",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-521",
+          "description": "The password strength estimator is of doubtful value. For example, it accepts \"Password1\" as strong.",
+          "evidence": {
+            "description": {
+              "end": 24274,
+              "quote": "gets accepted as strong by the algorithm in",
+              "start": 24231,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-011",
+          "mitigations": [
+            "Weight password length more heavily",
+            "Require a minimum length of twelve characters"
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Elevation of Privilege",
+          "title": "Crypto: Password strength indicator seems useless"
+        },
+        "paths_through": 0,
+        "priority": 0.084
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 2.0,
+        "cvss_severity": "Low",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "Briar Android app (AndroidManifest.xml)",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "L",
+            "pr": "L",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "L",
+            "vi": "N"
+          },
+          "cwe_id": "CWE-532",
+          "description": "Because the app supports Android SDK 14, it may leak data to other apps through logcat messages.",
+          "evidence": {
+            "description": {
+              "end": 18461,
+              "quote": "may inadvertently leak data to other apps via",
+              "start": 18416,
+              "verified": true
+            },
+            "postconditions": {
+              "end": 18630,
+              "quote": "applications without root privileges can read all logcat",
+              "start": 18574,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-002",
+          "mitigations": [
+            "Raise the minimum SDK version to API 16 at the very least"
+          ],
+          "postconditions": [
+            "data.read"
+          ],
+          "preconditions": [
+            "session.user"
+          ],
+          "stride": "Information Disclosure",
+          "title": "Mobile: Possible logcat leakage via SDK version"
+        },
+        "paths_through": 0,
+        "priority": 0.08
+      },
+      {
+        "betweenness": 0.0,
+        "cvss_score": 0.0,
+        "cvss_severity": "None",
+        "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "exploit_signal": 0.0,
+        "finding": {
+          "asset": "CombinedSecureRandom.java",
+          "attack_technique": null,
+          "capec_id": null,
+          "crown_jewel": false,
+          "cve_ids": [],
+          "cvss": {
+            "ac": "H",
+            "at": "N",
+            "av": "L",
+            "pr": "N",
+            "sa": "N",
+            "sc": "N",
+            "si": "N",
+            "ui": "N",
+            "va": "N",
+            "vc": "N",
+            "vi": "N"
+          },
+          "cwe_id": null,
+          "description": "The code XORs the outputs of two CSPRNGs seeded on the same device, which adds complexity without clear benefit.",
+          "evidence": {
+            "description": {
+              "end": 25334,
+              "quote": "but nevertheless seems ill-advised",
+              "start": 25300,
+              "verified": true
+            }
+          },
+          "id": "BRP-01-012",
+          "mitigations": [
+            "Use a single CSPRNG"
+          ],
+          "postconditions": [],
+          "preconditions": [],
+          "stride": "Information Disclosure",
+          "title": "Crypto: Unnecessary combination of two CSPRNGs"
+        },
+        "paths_through": 0,
+        "priority": 0.0
+      }
+    ],
+    "generated_at": "2026-12-04T04:54:01+00:00",
+    "grounding_rate": 1.0,
+    "minimum_fix_set": [],
+    "paths": [],
+    "paths_broken": 0.0,
+    "source_chars": 29795,
+    "source_name": "pentest-report_briar.pdf",
+    "warnings": [
+      "no attack paths found: check that some finding is reachable from the entry conditions and that some finding reaches a crown jewel"
+    ]
+  }
+}

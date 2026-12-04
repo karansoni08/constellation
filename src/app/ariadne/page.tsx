@@ -3,6 +3,7 @@ import Link from "next/link";
 import Workbench from "@/components/ariadne/Workbench";
 import manifest from "@/data/ariadne-reports.json";
 import sampleModel from "@/data/ariadne-model.json";
+import realModels from "@/data/ariadne-models.json";
 import type { Manifest, PickerEntry } from "@/lib/ariadne/reports";
 import type { ThreatModel } from "@/lib/ariadne/types";
 
@@ -15,8 +16,18 @@ export const metadata: Metadata = {
 const model = sampleModel as unknown as ThreatModel;
 const { reports } = manifest as unknown as Manifest;
 
-/* The synthetic sample is the one report with a model, so it leads. The real
-   Cure53 reports are ingested and ready, but extraction needs a model run. */
+/* Models produced by `ariadne batch`, bundled in by tools/sync_to_site.py and
+   keyed by source_name. A report is "processed" when a model exists for it, so
+   the picker reflects what has actually been run rather than a hand-kept list. */
+const built = realModels as unknown as Record<string, ThreatModel>;
+
+const models: Record<string, ThreatModel> = {
+  [model.source_name]: model,
+  ...built,
+};
+
+/* The synthetic sample leads: it is the one report whose expected output is
+   known, so it is the honest place to see what the tool claims to do. */
 const entries: PickerEntry[] = [
   {
     file: model.source_name,
@@ -31,10 +42,8 @@ const entries: PickerEntry[] = [
     processed: true,
     synthetic: true,
   },
-  ...reports.map((r) => ({ ...r, processed: false })),
+  ...reports.map((r) => ({ ...r, processed: r.file in built })),
 ];
-
-const models: Record<string, ThreatModel> = { [model.source_name]: model };
 
 export default function AriadnePage() {
   return (
